@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NexaBank | Sign in</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body>
+<div class="auth">
+    <section class="auth-hero">
+        <div class="brand"><span class="logo">N</span> NexaBank</div>
+        <h1>Simple, secure card operations.</h1>
+        <p>Sign in to review the transaction ledger or manage your own card balance.</p>
+    </section>
+    <section class="auth-form-wrap">
+        <form class="auth-form" th:action="@{/login}" method="post">
+            <h2>Welcome back</h2>
+            <div class="banner error" th:if="${param.error}">Wrong username or password.</div>
+            <div class="banner ok" th:if="${param.logout}">You have been signed out.</div>
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" autofocus required>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" required>
+            </div>
+            <button class="btn" type="submit">Sign in</button>
+            <div class="demo">
+                Demo accounts<br>
+                <code>superadmin</code> / <code>Admin#2026</code><br>
+                <code>aarav</code> / <code>Aarav#2026</code><br>
+                <code>priya</code> / <code>Priya#2026</code>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>

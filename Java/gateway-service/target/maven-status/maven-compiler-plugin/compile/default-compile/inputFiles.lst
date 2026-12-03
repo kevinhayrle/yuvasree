@@ -1,0 +1,13 @@
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\client\VaultClient.java
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\client\VaultUnavailableException.java
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\config\WebSecurityConfig.java
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\dto\AccountOverview.java
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\dto\LedgerEntry.java
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\dto\PaymentRequest.java
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\dto\PaymentResult.java
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\GatewayApplication.java
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\service\PaymentRouter.java
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\util\CardMask.java
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\web\CardOwnerRegistry.java
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\web\PaymentController.java
+X:\nexabank-poc\nexabank-poc\gateway-service\src\main\java\com\nexabank\gateway\web\PortalController.java

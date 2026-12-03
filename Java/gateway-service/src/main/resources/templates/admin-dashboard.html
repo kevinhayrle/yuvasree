@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NexaBank | Super Admin</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <div class="brand"><span class="logo">N</span> NexaBank</div>
+        <div class="nav-block">
+            <div class="nav-title">Console</div>
+            <nav class="nav"><a href="#ledger">Transaction ledger</a></nav>
+        </div>
+        <div class="user">
+            <div class="role">Super Admin</div>
+            <div th:text="${username}">superadmin</div>
+            <form th:action="@{/logout}" method="post" style="margin-top:12px">
+                <button class="btn ghost" type="submit">Sign out</button>
+            </form>
+        </div>
+    </aside>
+    <main class="content">
+        <div class="page-head">
+            <div>
+                <h1>System overview</h1>
+                <p>Every withdrawal and top-up handled by the Vault, newest first.</p>
+            </div>
+        </div>
+
+        <div class="banner error" th:if="${error}" th:text="${error}"></div>
+
+        <div class="stats">
+            <div class="stat"><div class="label">Total</div><div class="value" th:text="${totalCount}">0</div></div>
+            <div class="stat ok"><div class="label">Approved</div><div class="value" th:text="${approvedCount}">0</div></div>
+            <div class="stat bad"><div class="label">Declined</div><div class="value" th:text="${declinedCount}">0</div></div>
+        </div>
+
+        <section class="panel" id="ledger">
+            <h2>Transaction ledger</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>#</th><th>Time</th><th>Card</th><th>Type</th><th>Amount</th>
+                        <th>Status</th><th>Details</th><th>Balance after</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="t : ${transactions}" th:classappend="${t.status == 'DECLINED'} ? 'row-declined'">
+                        <td th:text="${t.id}">1</td>
+                        <td th:text="${t.timestamp}">2026-12-01 10:00:00</td>
+                        <td th:text="${t.card}">4111********1111</td>
+                        <td th:text="${t.type}">topup</td>
+                        <td class="num" th:text="${#numbers.formatDecimal(t.amount, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+                        <td><span class="pill" th:classappend="${t.status == 'SUCCESS'} ? 'success' : 'declined'" th:text="${t.status}">SUCCESS</span></td>
+                        <td th:text="${t.message}">Top-up successful</td>
+                        <td class="num" th:text="${t.balanceAfter != null} ? ${#numbers.formatDecimal(t.balanceAfter, 1, 'COMMA', 2, 'POINT')} : '-'">-</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(transactions)}">
+                        <td colspan="8" class="muted">Nothing recorded yet.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
